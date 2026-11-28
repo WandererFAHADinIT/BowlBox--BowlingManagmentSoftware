@@ -36,6 +36,7 @@ bowlbox/
 
 ---
 
+
 ## Application Showcase
 
 | 3D Hero Experience | Customer Booking Flow |
@@ -49,6 +50,7 @@ bowlbox/
 | *Operational metrics, 4-lane status, and revenue* | *Session transitions, shoe tracking, and lane blocks* |
 
 ---
+
 
 ## Completed Capabilities
 
