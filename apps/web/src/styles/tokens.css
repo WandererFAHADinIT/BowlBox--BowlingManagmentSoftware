@@ -1,0 +1,198 @@
+/* ==========================================================================
+   BowlBox Design System — Tokens Manifest (tokens.css)
+   Brand Theme: Midnight Amber (unified with the cinematic landing page)
+   Phase 2 unification: palette, type and accent now match `website/landing`.
+   ========================================================================== */
+
+:root {
+  /* ------------------------------------------------------------------------
+     1. COLOR PRIMITIVES
+     ------------------------------------------------------------------------ */
+
+  /* Midnight & Charcoal Foundations (Base & Container Backgrounds) */
+  --bb-color-midnight-950: #06080d;
+  --bb-color-midnight-900: #080b12; /* Core Brand Midnight Base */
+  --bb-color-midnight-800: #0c1019; /* Subtle Container Fill */
+
+  /* Dark Graphite Foundations (Surfaces & Elevations) */
+  --bb-color-graphite-700: #10141e; /* Standard Surface */
+  --bb-color-graphite-600: #151a27; /* Elevated Surface / Hover */
+  --bb-color-graphite-500: #1c2232; /* High Elevation / Overlays */
+
+  /* Golden Orange (Primary Brand Accent — the end of the amber gradient) */
+  --bb-color-inferno-600: #f2722f;
+  --bb-color-inferno-500: #ff8a3d;  /* Core Brand Accent */
+  --bb-color-inferno-400: #ff9d47;
+  --bb-color-inferno-subtle: rgba(255, 150, 70, 0.12);
+  --bb-color-inferno-glow: rgba(255, 150, 70, 0.24);
+
+  /* Electric Amber (Secondary Highlight) */
+  --bb-color-amber-500: #ffbb55;    /* Secondary Accent / accent text */
+  --bb-color-amber-400: #ffc867;
+  --bb-color-amber-subtle: rgba(255, 187, 85, 0.1);
+
+  /* Ultraviolet (Special Accent, used sparingly) */
+  --bb-color-violet-500: #a78bfa;   /* Accent Pill / Special Status */
+  --bb-color-violet-subtle: rgba(167, 139, 250, 0.12);
+
+  /* Warm Chalk & Slates (Typography & Separators) */
+  --bb-color-chalk-100: #f3efe6;    /* Primary Text */
+  --bb-color-chalk-200: #e2ddd2;    /* Elevated Text */
+  --bb-color-slate-400: #aca9a3;    /* Secondary / Subtitle Text */
+  --bb-color-slate-500: #77756f;    /* Muted / Placeholder Text */
+  --bb-color-slate-700: #262c3a;    /* Subtle Separators & Borders */
+
+  /* Semantic Status Primitives */
+  --bb-color-success: #10b981;
+  --bb-color-success-subtle: rgba(16, 185, 129, 0.14);
+  --bb-color-warning: #ffb627;
+  --bb-color-warning-subtle: rgba(255, 182, 39, 0.14);
+  --bb-color-danger: #ef4444;
+  --bb-color-danger-subtle: rgba(239, 68, 68, 0.14);
+  --bb-color-info: #38bdf8;
+  --bb-color-info-subtle: rgba(56, 189, 248, 0.14);
+
+  /* ------------------------------------------------------------------------
+     2. SEMANTIC TOKENS
+     ------------------------------------------------------------------------ */
+
+  /* Application & Surface Backgrounds */
+  --bb-bg-app: var(--bb-color-midnight-900);
+  --bb-bg-surface: var(--bb-color-graphite-700);
+  --bb-bg-surface-elevated: var(--bb-color-graphite-600);
+  --bb-bg-surface-overlay: var(--bb-color-graphite-500);
+  --bb-bg-surface-glass: rgba(10, 13, 20, 0.82);
+
+  /* Typography Colors */
+  --bb-text-primary: var(--bb-color-chalk-100);
+  --bb-text-secondary: var(--bb-color-slate-400);
+  --bb-text-muted: var(--bb-color-slate-500);
+  --bb-text-inverse: var(--bb-color-midnight-950);
+
+  /* Borders & Separators */
+  --bb-border-subtle: rgba(243, 239, 230, 0.07);
+  --bb-border-default: rgba(243, 239, 230, 0.11);
+  --bb-border-strong: rgba(243, 239, 230, 0.2);
+  --bb-border-focus: var(--bb-color-inferno-500);
+  --bb-border-accent: rgba(255, 187, 85, 0.45);
+
+  /* Interactive & Accent States */
+  --bb-accent-primary: var(--bb-color-inferno-500);
+  --bb-accent-primary-hover: var(--bb-color-inferno-400);
+  --bb-accent-primary-active: var(--bb-color-inferno-600);
+  --bb-accent-primary-subtle: var(--bb-color-inferno-subtle);
+
+  --bb-accent-secondary: var(--bb-color-amber-500);
+  --bb-accent-secondary-hover: var(--bb-color-amber-400);
+  --bb-accent-secondary-subtle: var(--bb-color-amber-subtle);
+
+  --bb-accent-violet: var(--bb-color-violet-500);
+  --bb-accent-violet-subtle: var(--bb-color-violet-subtle);
+
+  /* Semantic Status Mappings */
+  --bb-status-success: var(--bb-color-success);
+  --bb-status-success-subtle: var(--bb-color-success-subtle);
+  --bb-status-warning: var(--bb-color-warning);
+  --bb-status-warning-subtle: var(--bb-color-warning-subtle);
+  --bb-status-danger: var(--bb-color-danger);
+  --bb-status-danger-subtle: var(--bb-color-danger-subtle);
+  --bb-status-info: var(--bb-color-info);
+  --bb-status-info-subtle: var(--bb-color-info-subtle);
+
+  /* ------------------------------------------------------------------------
+     3. TYPOGRAPHY TOKENS
+     ------------------------------------------------------------------------ */
+
+  --bb-font-display: 'Barlow Condensed', ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --bb-font-body: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --bb-font-serif: 'Instrument Serif', 'Iowan Old Style', 'Times New Roman', serif;
+  --bb-font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
+  --bb-font-weight-regular: 400;
+  --bb-font-weight-medium: 500;
+  --bb-font-weight-semibold: 600;
+  --bb-font-weight-bold: 700;
+  --bb-font-weight-black: 800;
+
+  --bb-text-xs: 0.75rem;    /* 12px */
+  --bb-text-sm: 0.84rem;    /* 13.5px */
+  --bb-text-base: 0.95rem;  /* 15px */
+  --bb-text-md: 1.05rem;    /* 16.8px */
+  --bb-text-lg: 1.18rem;    /* 18.8px */
+  --bb-text-xl: 1.4rem;     /* 22.4px */
+  --bb-text-2xl: 1.75rem;   /* 28px */
+  --bb-text-3xl: 2.25rem;   /* 36px */
+  --bb-text-4xl: 3rem;      /* 48px */
+
+  --bb-leading-tight: 1.1;
+  --bb-leading-snug: 1.25;
+  --bb-leading-normal: 1.5;
+  --bb-leading-relaxed: 1.65;
+
+  --bb-tracking-tighter: -0.04em;
+  --bb-tracking-tight: -0.025em;
+  --bb-tracking-normal: 0em;
+  --bb-tracking-wide: 0.05em;
+  --bb-tracking-wider: 0.1em;
+
+  /* ------------------------------------------------------------------------
+     4. SPACING SCALE
+     ------------------------------------------------------------------------ */
+
+  --bb-space-0-5: 0.125rem; /* 2px */
+  --bb-space-1: 0.25rem;    /* 4px */
+  --bb-space-2: 0.5rem;     /* 8px */
+  --bb-space-3: 0.75rem;    /* 12px */
+  --bb-space-4: 1rem;       /* 16px */
+  --bb-space-5: 1.25rem;    /* 20px */
+  --bb-space-6: 1.5rem;     /* 24px */
+  --bb-space-8: 2rem;       /* 32px */
+  --bb-space-10: 2.5rem;    /* 40px */
+  --bb-space-12: 3rem;      /* 48px */
+  --bb-space-16: 4rem;      /* 64px */
+  --bb-space-20: 5rem;      /* 80px */
+
+  /* ------------------------------------------------------------------------
+     5. BORDER RADII, SHADOWS & MOTION
+     ------------------------------------------------------------------------ */
+
+  --bb-radius-xs: 0.25rem;
+  --bb-radius-sm: 0.5rem;
+  --bb-radius-md: 0.75rem;
+  --bb-radius-lg: 1rem;
+  --bb-radius-xl: 1.35rem;
+  --bb-radius-2xl: 1.75rem;
+  --bb-radius-full: 9999px;
+
+  /* Subtle, restrained shadows */
+  --bb-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.25);
+  --bb-shadow-md: 0 8px 24px rgba(0, 0, 0, 0.35);
+  --bb-shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.45);
+  --bb-shadow-glow-inferno: 0 14px 34px -14px rgba(255, 138, 61, 0.65);
+  --bb-shadow-glow-amber: 0 0 0 4px rgba(255, 187, 85, 0.16);
+
+  /* Signature accent — the landing page's amber-to-golden-orange fill */
+  --bb-gradient-accent: linear-gradient(135deg, #ffc867 0%, #ff9d47 55%, #ff7b37 100%);
+  --bb-gradient-panel: linear-gradient(180deg, #0f1420 0%, #0b0f17 100%);
+  --bb-accent-text: var(--bb-color-amber-500);
+  --bb-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Transitions & Motion */
+  --bb-motion-fast: 120ms cubic-bezier(0.16, 1, 0.3, 1);
+  --bb-motion-normal: 200ms cubic-bezier(0.16, 1, 0.3, 1);
+  --bb-motion-slow: 320ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* --------------------------------------------------------------------------
+   6. ACCESSIBILITY: REDUCED MOTION FOUNDATION
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

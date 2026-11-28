@@ -1,0 +1,29 @@
+{
+  "name": "bowlbox",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace @bowlbox/web",
+    "dev:web": "npm run dev --workspace @bowlbox/web",
+    "dev:api": "npm run dev --workspace @bowlbox/api",
+    "build": "npm run build --workspace @bowlbox/web && npm run build --workspace @bowlbox/api",
+    "typecheck": "npm run typecheck --workspace @bowlbox/shared && npm run typecheck --workspace @bowlbox/web && npm run typecheck --workspace @bowlbox/api",
+    "test": "npm run test:shared && npm run test:api && npm run test:web",
+    "test:shared": "npm run test --workspace @bowlbox/shared",
+    "test:api": "npm run test --workspace @bowlbox/api",
+    "test:web": "npm run test --workspace @bowlbox/web",
+    "preview": "npm run preview --workspace @bowlbox/web",
+    "db:migrate": "npm run db:migrate --workspace @bowlbox/api",
+    "db:deploy": "npm run db:deploy --workspace @bowlbox/api",
+    "db:seed": "npm run db:seed --workspace @bowlbox/api",
+    "db:studio": "npm run db:studio --workspace @bowlbox/api"
+  },
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  }
+}

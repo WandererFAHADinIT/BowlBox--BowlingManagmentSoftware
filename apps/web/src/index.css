@@ -1,0 +1,61 @@
+@import './styles/tokens.css';
+@import './styles/components.css';
+@import './styles/brand.css';
+
+:root {
+  font-family: var(--bb-font-body);
+  color: var(--bb-text-primary);
+  background: var(--bb-bg-app);
+  color-scheme: dark;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  /* Legacy variables kept for any older markup; now mapped to the brand. */
+  --bg: var(--bb-bg-app);
+  --surface: var(--bb-bg-surface);
+  --border: var(--bb-border-default);
+  --muted: var(--bb-text-secondary);
+  --accent: var(--bb-accent-primary);
+  --accent-strong: var(--bb-color-amber-500);
+  --accent-ink: var(--bb-text-inverse);
+  --shadow: var(--bb-shadow-lg);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  background: var(--bb-bg-app);
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  background: var(--bb-bg-app);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--bb-color-amber-500);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: var(--bb-color-amber-500);
+  color: #120c04;
+}

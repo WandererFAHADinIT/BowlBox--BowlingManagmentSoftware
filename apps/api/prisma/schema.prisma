@@ -1,0 +1,298 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum LaneStatus {
+  active
+  inactive
+  maintenance
+}
+
+enum BookingStatus {
+  held
+  pending_payment
+  confirmed
+  checked_in
+  in_progress
+  completed
+  cancelled
+  expired
+  no_show
+}
+
+enum BookingSource {
+  online
+  walk_in
+}
+
+enum BookingStartMode {
+  scheduled
+  immediate
+}
+
+enum LaneBlockReason {
+  cleaning
+  maintenance
+}
+
+enum ShoeReservationStatus {
+  reserved
+  checked_out
+  returned
+  cancelled
+  expired
+}
+
+enum PaymentStatus {
+  pending
+  succeeded
+  failed
+  cancelled
+  refunded
+}
+
+enum StaffRole {
+  manager
+  receptionist
+  staff
+}
+
+model Venue {
+  id                     String   @id
+  name                   String
+  timezone               String
+  openingTime            String   @db.VarChar(5)
+  closingTime            String   @db.VarChar(5)
+  playDurationMinutes    Int
+  cleanupDurationMinutes Int
+  bookingIntervalMinutes Int
+  bookingWindowDays      Int
+  holdDurationMinutes    Int
+  currency               String   @db.VarChar(3)
+  maxBowlersPerLane      Int
+  lanePriceMinor         Int
+  shoeRentalPerPairMinor Int
+  createdAt              DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt              DateTime @updatedAt @db.Timestamptz(3)
+
+  lanes            Lane[]
+  laneBlocks       LaneBlock[]
+  bookings         Booking[]
+  shoeInventories  ShoeInventory[]
+  shoeReservations ShoeReservation[]
+  staffUsers       StaffUser[]
+  auditEvents      AuditEvent[]
+
+  @@map("venues")
+}
+
+model Lane {
+  id        String     @id
+  venueId   String
+  number    Int
+  name      String
+  status    LaneStatus @default(active)
+  createdAt DateTime   @default(now()) @db.Timestamptz(3)
+  updatedAt DateTime   @updatedAt @db.Timestamptz(3)
+
+  venue     Venue       @relation(fields: [venueId], references: [id], onDelete: Cascade)
+  bookings  Booking[]
+  laneBlocks LaneBlock[]
+
+  @@unique([venueId, number])
+  @@index([venueId, status])
+  @@map("lanes")
+}
+
+model LaneBlock {
+  id               String          @id @default(uuid()) @db.Uuid
+  venueId          String
+  laneId           String
+  reason           LaneBlockReason
+  startAt          DateTime        @db.Timestamptz(3)
+  endAt            DateTime        @db.Timestamptz(3)
+  note             String?         @db.VarChar(500)
+  createdByStaffId String          @db.Uuid
+  endedByStaffId   String?         @db.Uuid
+  endedAt          DateTime?       @db.Timestamptz(3)
+  createdAt        DateTime        @default(now()) @db.Timestamptz(3)
+  updatedAt        DateTime        @updatedAt @db.Timestamptz(3)
+
+  venue     Venue     @relation(fields: [venueId], references: [id], onDelete: Restrict)
+  lane      Lane      @relation(fields: [laneId], references: [id], onDelete: Restrict)
+  createdBy StaffUser @relation("LaneBlockCreator", fields: [createdByStaffId], references: [id], onDelete: Restrict)
+  endedBy   StaffUser? @relation("LaneBlockEnder", fields: [endedByStaffId], references: [id], onDelete: Restrict)
+
+  @@index([laneId, startAt])
+  @@index([laneId, endedAt, startAt, endAt])
+  @@index([venueId, startAt])
+  @@map("lane_blocks")
+}
+
+model Booking {
+  id                               String        @id @default(uuid()) @db.Uuid
+  venueId                          String
+  laneId                           String
+  firstName                        String
+  lastName                         String
+  email                            String?
+  phone                            String?
+  startAt                          DateTime      @db.Timestamptz(3)
+  playEndAt                        DateTime      @db.Timestamptz(3)
+  blockEndAt                       DateTime      @db.Timestamptz(3)
+  partySize                        Int
+  status                           BookingStatus @default(confirmed)
+  source                           BookingSource @default(online)
+  startMode                        BookingStartMode @default(scheduled)
+  createdByStaffId                 String?       @db.Uuid
+  staffNote                        String?       @db.VarChar(500)
+  actualStartAt                    DateTime?     @db.Timestamptz(3)
+  actualEndAt                      DateTime?     @db.Timestamptz(3)
+  holdExpiresAt                    DateTime?     @db.Timestamptz(3)
+  snapshotCurrency                 String        @db.VarChar(3)
+  snapshotLanePriceMinor           Int
+  snapshotLaneSubtotalMinor        Int
+  snapshotShoeRentalUnitPriceMinor Int
+  snapshotShoeRentalQuantity       Int
+  snapshotShoeRentalSubtotalMinor  Int
+  snapshotTotalMinor               Int
+  createdAt                        DateTime      @default(now()) @db.Timestamptz(3)
+  updatedAt                        DateTime      @updatedAt @db.Timestamptz(3)
+
+  venue            Venue             @relation(fields: [venueId], references: [id], onDelete: Restrict)
+  lane             Lane              @relation(fields: [laneId], references: [id], onDelete: Restrict)
+  createdByStaff   StaffUser?        @relation("BookingCreator", fields: [createdByStaffId], references: [id], onDelete: Restrict)
+  shoeReservations ShoeReservation[]
+  payments         Payment[]
+
+  @@index([laneId, startAt])
+  @@index([laneId, status, startAt])
+  @@index([venueId, startAt])
+  @@index([venueId, source, createdAt])
+  @@index([createdByStaffId])
+  @@index([status, startAt])
+  @@index([status, holdExpiresAt])
+  @@map("bookings")
+}
+
+model Payment {
+  id                String        @id @default(uuid()) @db.Uuid
+  bookingId         String        @db.Uuid
+  amountMinor       Int
+  currency          String        @db.VarChar(3)
+  status            PaymentStatus @default(pending)
+  provider          String
+  providerReference String        @unique
+  failureReason     String?
+  paidAt            DateTime?     @db.Timestamptz(3)
+  createdAt         DateTime      @default(now()) @db.Timestamptz(3)
+  updatedAt         DateTime      @updatedAt @db.Timestamptz(3)
+
+  booking Booking @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+
+  @@index([bookingId, status])
+  @@index([status])
+  @@map("payments")
+}
+
+model ShoeInventory {
+  id                 String   @id @default(uuid()) @db.Uuid
+  venueId            String
+  size               String   @db.VarChar(8)
+  totalQuantity      Int
+  reservedQuantity   Int      @default(0)
+  checkedOutQuantity Int      @default(0)
+  damagedQuantity    Int      @default(0)
+  createdAt          DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt          DateTime @updatedAt @db.Timestamptz(3)
+
+  venue Venue @relation(fields: [venueId], references: [id], onDelete: Cascade)
+
+  @@unique([venueId, size])
+  @@map("shoe_inventories")
+}
+
+model ShoeReservation {
+  id        String                @id @default(uuid()) @db.Uuid
+  bookingId String                @db.Uuid
+  venueId   String
+  shoeSize  String                @db.VarChar(8)
+  quantity  Int
+  status    ShoeReservationStatus @default(reserved)
+  expiresAt DateTime?             @db.Timestamptz(3)
+  createdAt DateTime              @default(now()) @db.Timestamptz(3)
+  updatedAt DateTime              @updatedAt @db.Timestamptz(3)
+
+  booking Booking @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  venue   Venue   @relation(fields: [venueId], references: [id], onDelete: Restrict)
+
+  @@index([bookingId])
+  @@index([venueId, shoeSize, status])
+  @@map("shoe_reservations")
+}
+
+model StaffUser {
+  id           String    @id @default(uuid()) @db.Uuid
+  venueId      String
+  email        String    @unique
+  displayName  String
+  passwordHash String
+  role         StaffRole @default(staff)
+  active       Boolean   @default(true)
+  lastLoginAt  DateTime? @db.Timestamptz(3)
+  createdAt    DateTime  @default(now()) @db.Timestamptz(3)
+  updatedAt    DateTime  @updatedAt @db.Timestamptz(3)
+
+  venue            Venue          @relation(fields: [venueId], references: [id], onDelete: Restrict)
+  sessions         StaffSession[]
+  auditEvents      AuditEvent[]   @relation("AuditActor")
+  createdBookings   Booking[]      @relation("BookingCreator")
+  createdLaneBlocks LaneBlock[]   @relation("LaneBlockCreator")
+  endedLaneBlocks   LaneBlock[]   @relation("LaneBlockEnder")
+
+  @@index([venueId, role, active])
+  @@index([venueId, active])
+  @@map("staff_users")
+}
+
+model StaffSession {
+  id          String    @id @default(uuid()) @db.Uuid
+  staffUserId String    @db.Uuid
+  tokenHash   String    @unique
+  expiresAt   DateTime  @db.Timestamptz(3)
+  lastSeenAt  DateTime  @default(now()) @db.Timestamptz(3)
+  revokedAt   DateTime? @db.Timestamptz(3)
+  createdAt   DateTime  @default(now()) @db.Timestamptz(3)
+
+  user StaffUser @relation(fields: [staffUserId], references: [id], onDelete: Cascade)
+
+  @@index([staffUserId, revokedAt])
+  @@index([expiresAt])
+  @@map("staff_sessions")
+}
+
+model AuditEvent {
+  id           String     @id @default(uuid()) @db.Uuid
+  venueId      String
+  actorStaffId String?    @db.Uuid
+  actorRole    StaffRole?
+  action       String
+  entityType   String
+  entityId     String?
+  details      Json       @default("{}")
+  ipAddress    String?
+  createdAt    DateTime   @default(now()) @db.Timestamptz(3)
+
+  venue Venue      @relation(fields: [venueId], references: [id], onDelete: Restrict)
+  actor StaffUser? @relation("AuditActor", fields: [actorStaffId], references: [id], onDelete: Restrict)
+
+  @@index([venueId, createdAt])
+  @@index([actorStaffId, createdAt])
+  @@index([entityType, entityId])
+  @@map("audit_events")
+}

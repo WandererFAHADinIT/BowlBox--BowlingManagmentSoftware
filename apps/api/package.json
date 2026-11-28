@@ -1,0 +1,37 @@
+{
+  "name": "@bowlbox/api",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "build": "prisma generate && tsc -p tsconfig.json --noEmit && esbuild src/server.ts --bundle --platform=node --format=esm --outfile=dist/server.js --sourcemap --external:express --external:dotenv --external:@prisma/client",
+    "start": "node dist/server.js",
+    "typecheck": "prisma generate && tsc -p tsconfig.json --noEmit",
+    "test": "node --import tsx --import ./src/test-setup.ts --test --test-concurrency=1 \"src/**/*.test.ts\"",
+    "db:generate": "prisma generate",
+    "db:validate": "prisma validate",
+    "db:migrate": "prisma migrate dev",
+    "db:deploy": "prisma migrate deploy",
+    "db:seed": "prisma db seed",
+    "db:studio": "prisma studio",
+    "postinstall": "prisma generate"
+  },
+  "prisma": {
+    "seed": "tsx prisma/seed.ts"
+  },
+  "dependencies": {
+    "@bowlbox/shared": "^0.1.0",
+    "@prisma/client": "^6.19.3",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.6",
+    "esbuild": "^0.28.2",
+    "prisma": "^6.19.3",
+    "tsx": "^4.23.15",
+    "typescript": "~7.0.2"
+  }
+}

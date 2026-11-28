@@ -1,0 +1,75 @@
+/* ==========================================================================
+   BowlBox Design System — Minimal Component Primitives (components.css)
+   Brand Theme: Neon After Dark
+   Approved in Phase 4B / Planned in Phase 4C.1 / Implemented in Phase 4C.2
+   All classes use the `.bb-` namespace to guarantee zero collisions with
+   existing customer (.button, .booking-card) and staff (.staff-*) styles.
+   ========================================================================== */
+
+/* Accessible Screen-Reader Utility */
+.bb-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* Base Surface Container */
+.bb-surface {
+  background: var(--bb-bg-surface);
+  border: 1px solid var(--bb-border-default);
+  border-radius: var(--bb-radius-lg);
+  box-shadow: var(--bb-shadow-sm);
+  color: var(--bb-text-primary);
+}
+
+.bb-surface--elevated {
+  background: var(--bb-bg-surface-elevated);
+  box-shadow: var(--bb-shadow-md);
+}
+
+/* Base Badge Primitive */
+.bb-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--bb-space-1);
+  padding: var(--bb-space-1) var(--bb-space-2);
+  border-radius: var(--bb-radius-full);
+  font-family: var(--bb-font-body);
+  font-size: var(--bb-text-xs);
+  font-weight: var(--bb-font-weight-bold);
+  letter-spacing: var(--bb-tracking-wide);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* Base Interactive Button Primitive */
+.bb-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--bb-space-2);
+  padding: var(--bb-space-3) var(--bb-space-5);
+  border: 1px solid transparent;
+  border-radius: var(--bb-radius-md);
+  font-family: var(--bb-font-body);
+  font-size: var(--bb-text-sm);
+  font-weight: var(--bb-font-weight-semibold);
+  cursor: pointer;
+  text-decoration: none;
+  transition:
+    background-color var(--bb-motion-fast),
+    border-color var(--bb-motion-fast),
+    color var(--bb-motion-fast),
+    box-shadow var(--bb-motion-fast);
+}
+
+.bb-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
