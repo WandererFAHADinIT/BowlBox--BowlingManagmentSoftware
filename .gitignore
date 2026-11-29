@@ -43,3 +43,5 @@ Thumbs.db
 
 # TypeScript build information
 *.tsbuildinfo
+
+docs/videos/

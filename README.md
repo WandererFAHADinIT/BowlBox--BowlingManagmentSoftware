@@ -221,3 +221,12 @@ From the repository root:
 - `npm run db:deploy` — Apply pending migrations in deployment environments.
 - `npm run db:seed` — Seed demo venue data and bootstrap manager account.
 - `npm run db:studio` — Open Prisma Studio web interface for database inspection.
+
+---
+
+## 🎥 Application Demo
+
+Watch BowlBox in action — from the customer booking
+experience to staff lane management.
+
+[▶ Watch the BowlBox Demo](https://youtu.be/Vf70VpDuWdA)
